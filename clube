@@ -1,0 +1,46 @@
+from colorama import Fore
+jogadores=[]
+while True:
+ jogador=input(Fore.LIGHTWHITE_EX+"Digite o nome do jogador: ")
+ if not jogador.strip():
+  print(Fore.LIGHTWHITE_EX + "ERRO!!!")
+  break
+ else:
+  if jogador.isdigit()==True:
+   print(Fore.LIGHTWHITE_EX + "ERRO!!!")
+   break
+  else:
+   idade=int(input(Fore.LIGHTWHITE_EX+"Digite o ano que o jogador nasceu: "))
+   if idade>=1900 and idade<=2025:
+    def calculaidade(idade):
+     return f"a sua idede: {2026-idade}"
+    posicao=input(Fore.LIGHTWHITE_EX+"Introduza a posição do jogador: ")
+    if not posicao.strip():
+     print(Fore.LIGHTWHITE_EX + "ERRO!!!")
+     break
+    else:
+     if posicao.isdigit() == True:
+      print(Fore.LIGHTWHITE_EX + "ERRO!!!")
+      break
+    altura = float(input(Fore.LIGHTWHITE_EX + "Digite a altura do jogador: "))
+    massa = float(input(Fore.LIGHTWHITE_EX + "Digite a massa do jogador: "))
+    def calculapeso(idade):
+     return f"a sua massa: {massa * 9, 8}"
+    numero=int(input(Fore.LIGHTWHITE_EX+"Digite o número do jogador: "))
+    jogador_completo={"Nome": jogador,"Idade": idade,"Posição": posicao,"Altura": altura,"Massa": calculaidade(massa),"Numero do jogador": numero  }
+    def jogador_adicionar():
+     jogadores.append(jogador_completo)
+    jogador_adicionar()
+    print(jogadores)
+    deletar="Pretende deletar algum jogador se sim digite-o senão dê enter: "
+    if deletar in jogadores:
+     del jogadores[jogadores.index(deletar)]
+    trocar="Pretende trocar algum jogador se sim digite se é o nome a idade etc. Aqui senão dê enter: "
+    trocarstring="Digite aqui o nome dele ou a idade etc.: "
+    if trocar in jogadores:
+     del jogadores[jogadores.index(trocar)]
+     jogadores[trocar]=trocarstring
+   else:
+    print(Fore.LIGHTWHITE_EX+"ERRO!!!")
+    break
+

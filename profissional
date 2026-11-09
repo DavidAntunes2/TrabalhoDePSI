@@ -1,0 +1,35 @@
+from colorama import Fore
+import json
+import time
+finalguardamentodocurso=[]
+while True:
+ curso=input(Fore.LIGHTWHITE_EX+"Introduza o seu curso: ")
+ verificacao=input(Fore.LIGHTWHITE_EX+"Deseja continuar: ").lower()
+ if verificacao=="s" or verificacao=="sim":
+  print(Fore.LIGHTGREEN_EX+"A continuar...")
+  time.sleep(1)
+  if not curso.strip():
+   print(Fore.LIGHTRED_EX + "Até á próxima!!!")
+   break
+  else:
+   print(Fore.LIGHTGREEN_EX + "A continuar...")
+   time.sleep(1)
+   if curso.isdigit()==False:
+    with open("Curso.txt", "w", encoding="utf-8") as escrever:
+     escrever.write(curso)
+    with open("Curso_Profissional.json", "w", encoding="utf-8") as arquivo:
+     json.dump(finalguardamentodocurso, arquivo)
+    def gestor_curso():
+     jogador = {"Curso": curso}
+     finalguardamentodocurso.append(jogador)
+    gestor_curso()
+    print(f"Curso adicionado: {curso}")
+    print(f"Aqui estão todos os cursos adicionados {finalguardamentodocurso}")
+   else:
+    print(Fore.LIGHTRED_EX + "Até á próxima!!!")
+    break
+ else:
+  print(Fore.LIGHTRED_EX + "Até á próxima!!!")
+  break
+
+

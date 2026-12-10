@@ -1,0 +1,30 @@
+import json
+base_dados=[]
+while True:
+ nome = input("Insira o seu nome de utilizador: ")
+ if not nome.strip():
+  break
+ else:
+  senha = input("Insira a sua nome de senha: ")
+  if not nome.strip():
+   break
+  else:
+   inserir_dados = {"utilizador1": "senha1", "utilizador2": "senha2"}
+   inserir_dados["nome da conta"] = nome
+   inserir_dados["senha da conta"] = senha
+ def guardar_no_servidor(base_dados):
+    base_dados.append(inserir_dados)
+    return base_dados
+ print(guardar_no_servidor(base_dados))
+ with open("servidor_antes.txt", "w", encoding="utf-8") as escrever:
+  escrever.write("utilizador1: senha1, utilizador2: senha2")
+ with open("servidor_depois.json", "w", encoding="utf-8") as rite:
+  json.dump(inserir_dados, rite)
+ def hack(base_dados):
+  for v in base_dados:
+   nomes=input("")
+   if nomes=="nomes":
+    return v.keys()
+   elif nomes=="passes":
+    return v.values()
+ print(hack(base_dados))

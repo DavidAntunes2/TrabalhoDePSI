@@ -6,16 +6,16 @@ while True:
   break
  else:
   senha = input("Insira a sua nome de senha: ")
-  if not nome.strip():
+  if not senha.strip():
    break
   else:
    inserir_dados = {"utilizador1": "senha1", "utilizador2": "senha2"}
    inserir_dados["nome da conta"] = nome
    inserir_dados["senha da conta"] = senha
- def guardar_no_servidor(base_dados):
+ def guardar_no_servidor(base_dados,inserir_dados):
     base_dados.append(inserir_dados)
     return base_dados
- print(guardar_no_servidor(base_dados))
+ print(guardar_no_servidor(base_dados, inserir_dados))
  with open("servidor_antes.txt", "w", encoding="utf-8") as escrever:
   escrever.write("utilizador1: senha1, utilizador2: senha2")
  with open("servidor_depois.json", "w", encoding="utf-8") as rite:
@@ -27,4 +27,6 @@ while True:
     return v.keys()
    elif nomes=="passes":
     return v.values()
+   else:
+    pass
  print(hack(base_dados))
